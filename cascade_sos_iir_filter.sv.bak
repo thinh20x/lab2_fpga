@@ -1,0 +1,206 @@
+module cascade_sos_iir_filter
+import iir_pkg::*;
+ #( parameter int WD, SOS_NUM, IIR_WD )
+  (
+    input  logic          clk_i,
+    input  logic          en_i,
+    input  logic          rst_ni,
+  
+    input  logic [WD-1:0] IN,
+  
+    output logic [WD-1:0] OUT
+  );
+  
+  TYDE_SOS_COEFF_ROM          HEX_ROM_DATA   [SOS_NUM:1];
+  TYDE_SOS_COEFF_DATA       COEFF_SOS_DATA   [SOS_NUM:1];
+
+  logic   [IIR_WD-1:0]  IO_SOS_DATA  [SOS_NUM:0];
+  
+  biquad_cof_regs_vers2  #(.WD(WD), .SOS_NUM( SOS_NUM )) COFF (.hex_o ( HEX_ROM_DATA ));
+  
+  genvar i;
+  generate
+      for (i = 1; i < SOS_NUM+1 ; i = i + 1) begin : DIRECT_2_TRANS
+          
+          assign COEFF_SOS_DATA[i].sos_coeff_a = HEX_ROM_DATA[i][6:5];
+          assign COEFF_SOS_DATA[i].sos_coeff_b = HEX_ROM_DATA[i][3:1];
+          
+          direct_ii_sos_iir_stage  #(.IIR_WD(IIR_WD)) SOS (
+                                     .clk_i          ( clk_i     ),
+                                     .en_i           (  en_i     ),
+                                     .rst_ni         ( rst_ni    ),
+                                     .sample_i       (    IO_SOS_DATA[i-1]           ),
+                                     .b_coeff_i      ( COEFF_SOS_DATA[i].sos_coeff_b ),
+                                     .a_coeff_i      ( COEFF_SOS_DATA[i].sos_coeff_a ),
+                                     .respond_o      (    IO_SOS_DATA[i]             ));
+          
+      end
+  endgenerate
+
+  signed_data_extend #(.S_WD( WD ), .L_WD( IIR_WD ))  IN_EXTEND  (
+                                     .data_i  ( IN              ),
+                                     .signed_i(           1'b1  ),
+                                     .data_o  ( IO_SOS_DATA[0]  ));
+  
+  assign  OUT     = IO_SOS_DATA[SOS_NUM][WD-1:0];
+  
+endmodule
+  
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  
+module direct_ii_sos_iir_stage
+  #( parameter int IIR_WD )
+   (
+    input  logic  clk_i,
+    input  logic  en_i,
+    input  logic  rst_ni,
+  
+    input  logic  [IIR_WD-1:0]  sample_i,
+  
+    input  logic  [IIR_WD-1:0]  a_coeff_i [2:1],
+    input  logic  [IIR_WD-1:0]  b_coeff_i [2:0],
+  
+    output logic  [IIR_WD-1:0]  respond_o
+   );
+
+  logic [IIR_WD-1:0]    sum_w_0 ;
+  logic [IIR_WD-1:0]   gain_w_0 ;
+  logic [IIR_WD-1:0]    sum_y_0 ;
+  
+  logic [IIR_WD-1:0]  delay_w_1   ;
+  logic [IIR_WD-1:0]   gain_w_1_a ;
+  logic [IIR_WD-1:0]   gain_w_1_b ;
+  
+  logic [IIR_WD-1:0]  delay_w_2   ;
+  logic [IIR_WD-1:0]   gain_w_2_a ;
+  logic [IIR_WD-1:0]   gain_w_2_b ;
+  
+  logic [IIR_WD-1:0]    sum_w_21_a ;
+  logic [IIR_WD-1:0]    sum_w_21_b ;
+  
+  logic [IIR_WD-1:0]  a_coeff_to_mul [2:1] ;
+  logic [IIR_WD-1:0]  b_coeff_to_mul [2:0] ;
+  
+  assign a_coeff_to_mul [2] = ~ a_coeff_i[2] + 'b1;
+  assign a_coeff_to_mul [1] = ~ a_coeff_i[1] + 'b1;
+  
+  assign b_coeff_to_mul [2] =   b_coeff_i[2];
+  assign b_coeff_to_mul [1] =   b_coeff_i[1];
+  assign b_coeff_to_mul [0] =   b_coeff_i[0];
+
+/*
+    signed_data_extend #(.S_WD( IIR_WD ), .L_WD( IIR_WD ))  A1_COEFF_EXTEND (
+                                                                   .data_i  ( - a_coeff_i     [1]   ),
+                                                                   .signed_i(   1'b1                ),
+                                                                   .data_o  (   a_coeff_to_mul[1]   ));
+  
+    signed_data_extend #(.S_WD( IIR_WD ), .L_WD( IIR_WD ))  A2_COEFF_EXTEND (
+                                                                   .data_i  ( - a_coeff_i     [2]   ),
+                                                                   .signed_i(   1'b1                ),
+                                                                   .data_o  (   a_coeff_to_mul[2]   ));
+  
+    signed_data_extend #(.S_WD( IIR_WD ), .L_WD( IIR_WD ))  B0_COEFF_EXTEND (
+                                                                   .data_i  (   b_coeff_i     [0]   ),
+                                                                   .signed_i(   1'b1                ),
+                                                                   .data_o  (   b_coeff_to_mul[0]   ));
+  
+    signed_data_extend #(.S_WD( IIR_WD ), .L_WD( IIR_WD ))  B1_COEFF_EXTEND (
+                                                                   .data_i  (   b_coeff_i     [1]   ),
+                                                                   .signed_i(   1'b1                ),
+                                                                   .data_o  (   b_coeff_to_mul[1]   ));
+  
+    signed_data_extend #(.S_WD( IIR_WD ), .L_WD( IIR_WD ))  B2_COEFF_EXTEND (
+                                                                   .data_i  (   b_coeff_i     [2]   ),
+                                                                   .signed_i(   1'b1                ),
+                                                                   .data_o  (   b_coeff_to_mul[2]   ));
+*/
+  
+  filter_mul_n_shift  #(.WD(IIR_WD), .SHIFT_NUM(20))  MUL_W0   ( .A(   sum_w_0   ), .B( b_coeff_to_mul[0] ), .P( gain_w_0   ));
+  filter_mul_n_shift  #(.WD(IIR_WD), .SHIFT_NUM(20))  MUL_W1A  ( .A( delay_w_1   ), .B( a_coeff_to_mul[1] ), .P( gain_w_1_a ));
+  filter_mul_n_shift  #(.WD(IIR_WD), .SHIFT_NUM(20))  MUL_W1B  ( .A( delay_w_1   ), .B( b_coeff_to_mul[1] ), .P( gain_w_1_b ));
+  filter_mul_n_shift  #(.WD(IIR_WD), .SHIFT_NUM(20))  MUL_W2A  ( .A( delay_w_2   ), .B( a_coeff_to_mul[2] ), .P( gain_w_2_a ));
+  filter_mul_n_shift  #(.WD(IIR_WD), .SHIFT_NUM(20))  MUL_W2B  ( .A( delay_w_2   ), .B( b_coeff_to_mul[2] ), .P( gain_w_2_b ));
+  
+  filter_add          #(.WD(IIR_WD))                  ADD_W0   ( .A(  sample_i   ), .B(   sum_w_21_a      ), .S( sum_w_0      ));
+  filter_add          #(.WD(IIR_WD))                  ADD_Y0   ( .A(  gain_w_0   ), .B(   sum_w_21_b      ), .S( sum_y_0      ));
+  filter_add          #(.WD(IIR_WD))                  ADD_W21A ( .A(  gain_w_1_a ), .B(  gain_w_2_a       ), .S( sum_w_21_a   ));
+  filter_add          #(.WD(IIR_WD))                  ADD_W21B ( .A(  gain_w_1_b ), .B(  gain_w_2_b       ), .S( sum_w_21_b   ));
+
+/*
+  assign    sum_w_0    =  sample_i    +     sum_w_21_a  ;
+  assign    sum_y_0    =  gain_w_0    +     sum_w_21_b  ;
+  assign    sum_w_21_a =  gain_w_1_a  +  gain_w_2_a     ;
+  assign    sum_w_21_b =  gain_w_1_b  +  gain_w_2_b     ;
+*/
+  
+  
+  filter_delay  #(.WD(IIR_WD))   DELAY_01 ( .clk_i( clk_i  ), .en_i( en_i ), .rst_ni( rst_ni ), .in(   sum_w_0 ), .out( delay_w_1 ));
+  filter_delay  #(.WD(IIR_WD))   DELAY_12 ( .clk_i( clk_i  ), .en_i( en_i ), .rst_ni( rst_ni ), .in( delay_w_1 ), .out( delay_w_2 ));
+  
+  assign respond_o = sum_y_0;
+  
+endmodule: direct_ii_sos_iir_stage
+  
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  
+module filter_delay
+ #( parameter int WD )
+  (
+    input  logic clk_i,
+    input  logic en_i,
+    input  logic rst_ni,
+  
+    input  logic [WD-1:0] in,
+  
+    output logic [WD-1:0] out
+);
+  
+  always_ff @ ( posedge clk_i, negedge rst_ni ) begin
+    if      ( ~rst_ni )  out <= 'b0;
+    else if (   en_i  )  out <= in;
+    else                 out <= out;
+  end
+  
+endmodule: filter_delay
+  
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  
+module filter_mul_n_shift
+ # ( parameter int WD, SHIFT_NUM )
+   (
+    input  signed [WD-1:0] A,
+    input  signed [WD-1:0] B,
+    output signed [WD-1:0] P
+   );
+  
+  logic [2*WD-1:0] MUL;
+  
+  assign MUL = A * B ;
+  assign P   = MUL >>> SHIFT_NUM;
+  // assign P   = MUL[WD-1+SHIFT_NUM:SHIFT_NUM];
+  
+endmodule: filter_mul_n_shift
+  
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  
+module filter_add
+ # ( parameter int WD )
+   (
+    input  logic [WD-1:0] A,
+    input  logic [WD-1:0] B,
+    output logic [WD-1:0] S
+   );
+  
+  assign S = A + B ;
+  
+endmodule: filter_add
+
+  

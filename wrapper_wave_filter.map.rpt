@@ -1,0 +1,1379 @@
+Analysis & Synthesis report for wrapper_wave_filter
+Fri Apr 11 14:09:54 2025
+Quartus Prime Version 23.1std.1 Build 993 05/14/2024 SC Lite Edition
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. Analysis & Synthesis Summary
+  3. Analysis & Synthesis Settings
+  4. Parallel Compilation
+  5. Analysis & Synthesis Source Files Read
+  6. Analysis & Synthesis Resource Usage Summary
+  7. Analysis & Synthesis Resource Utilization by Entity
+  8. General Register Statistics
+  9. Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut
+ 10. Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|sos_coeff_gen_from_files:COFF
+ 11. Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[1].SOS
+ 12. Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[1].SOS|filter_mul_n_shift:MUL_W0
+ 13. Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[1].SOS|filter_mul_n_shift:MUL_W1A
+ 14. Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[1].SOS|filter_mul_n_shift:MUL_W1B
+ 15. Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[1].SOS|filter_mul_n_shift:MUL_W2A
+ 16. Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[1].SOS|filter_mul_n_shift:MUL_W2B
+ 17. Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[1].SOS|filter_add:ADD_W0
+ 18. Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[1].SOS|filter_add:ADD_Y0
+ 19. Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[1].SOS|filter_add:ADD_W21A
+ 20. Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[1].SOS|filter_add:ADD_W21B
+ 21. Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[1].SOS|filter_delay:DELAY_01
+ 22. Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[1].SOS|filter_delay:DELAY_12
+ 23. Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[2].SOS
+ 24. Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[2].SOS|filter_mul_n_shift:MUL_W0
+ 25. Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[2].SOS|filter_mul_n_shift:MUL_W1A
+ 26. Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[2].SOS|filter_mul_n_shift:MUL_W1B
+ 27. Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[2].SOS|filter_mul_n_shift:MUL_W2A
+ 28. Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[2].SOS|filter_mul_n_shift:MUL_W2B
+ 29. Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[2].SOS|filter_add:ADD_W0
+ 30. Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[2].SOS|filter_add:ADD_Y0
+ 31. Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[2].SOS|filter_add:ADD_W21A
+ 32. Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[2].SOS|filter_add:ADD_W21B
+ 33. Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[2].SOS|filter_delay:DELAY_01
+ 34. Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[2].SOS|filter_delay:DELAY_12
+ 35. Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[3].SOS
+ 36. Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[3].SOS|filter_mul_n_shift:MUL_W0
+ 37. Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[3].SOS|filter_mul_n_shift:MUL_W1A
+ 38. Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[3].SOS|filter_mul_n_shift:MUL_W1B
+ 39. Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[3].SOS|filter_mul_n_shift:MUL_W2A
+ 40. Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[3].SOS|filter_mul_n_shift:MUL_W2B
+ 41. Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[3].SOS|filter_add:ADD_W0
+ 42. Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[3].SOS|filter_add:ADD_Y0
+ 43. Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[3].SOS|filter_add:ADD_W21A
+ 44. Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[3].SOS|filter_add:ADD_W21B
+ 45. Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[3].SOS|filter_delay:DELAY_01
+ 46. Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[3].SOS|filter_delay:DELAY_12
+ 47. Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[4].SOS
+ 48. Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[4].SOS|filter_mul_n_shift:MUL_W0
+ 49. Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[4].SOS|filter_mul_n_shift:MUL_W1A
+ 50. Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[4].SOS|filter_mul_n_shift:MUL_W1B
+ 51. Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[4].SOS|filter_mul_n_shift:MUL_W2A
+ 52. Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[4].SOS|filter_mul_n_shift:MUL_W2B
+ 53. Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[4].SOS|filter_add:ADD_W0
+ 54. Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[4].SOS|filter_add:ADD_Y0
+ 55. Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[4].SOS|filter_add:ADD_W21A
+ 56. Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[4].SOS|filter_add:ADD_W21B
+ 57. Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[4].SOS|filter_delay:DELAY_01
+ 58. Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[4].SOS|filter_delay:DELAY_12
+ 59. Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[5].SOS
+ 60. Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[5].SOS|filter_mul_n_shift:MUL_W0
+ 61. Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[5].SOS|filter_mul_n_shift:MUL_W1A
+ 62. Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[5].SOS|filter_mul_n_shift:MUL_W1B
+ 63. Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[5].SOS|filter_mul_n_shift:MUL_W2A
+ 64. Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[5].SOS|filter_mul_n_shift:MUL_W2B
+ 65. Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[5].SOS|filter_add:ADD_W0
+ 66. Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[5].SOS|filter_add:ADD_Y0
+ 67. Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[5].SOS|filter_add:ADD_W21A
+ 68. Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[5].SOS|filter_add:ADD_W21B
+ 69. Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[5].SOS|filter_delay:DELAY_01
+ 70. Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[5].SOS|filter_delay:DELAY_12
+ 71. Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[6].SOS
+ 72. Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[6].SOS|filter_mul_n_shift:MUL_W0
+ 73. Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[6].SOS|filter_mul_n_shift:MUL_W1A
+ 74. Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[6].SOS|filter_mul_n_shift:MUL_W1B
+ 75. Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[6].SOS|filter_mul_n_shift:MUL_W2A
+ 76. Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[6].SOS|filter_mul_n_shift:MUL_W2B
+ 77. Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[6].SOS|filter_add:ADD_W0
+ 78. Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[6].SOS|filter_add:ADD_Y0
+ 79. Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[6].SOS|filter_add:ADD_W21A
+ 80. Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[6].SOS|filter_add:ADD_W21B
+ 81. Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[6].SOS|filter_delay:DELAY_01
+ 82. Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[6].SOS|filter_delay:DELAY_12
+ 83. Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|signed_sample_extend:IN_EXTEND
+ 84. Port Connectivity Checks: "cascade_sos_iir_filter:dut|signed_sample_extend:IN_EXTEND"
+ 85. Port Connectivity Checks: "cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[6].SOS"
+ 86. Port Connectivity Checks: "cascade_sos_iir_filter:dut"
+ 87. Post-Synthesis Netlist Statistics for Top Partition
+ 88. Elapsed Time Per Partition
+ 89. Analysis & Synthesis Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 2024  Intel Corporation. All rights reserved.
+Your use of Intel Corporation's design tools, logic functions 
+and other software and tools, and any partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Intel Program License 
+Subscription Agreement, the Intel Quartus Prime License Agreement,
+the Intel FPGA IP License Agreement, or other applicable license
+agreement, including, without limitation, that your use is for
+the sole purpose of programming logic devices manufactured by
+Intel and sold by Intel or its authorized distributors.  Please
+refer to the applicable agreement for further details, at
+https://fpgasoftware.intel.com/eula.
+
+
+
++----------------------------------------------------------------------------------+
+; Analysis & Synthesis Summary                                                     ;
++---------------------------------+------------------------------------------------+
+; Analysis & Synthesis Status     ; Successful - Fri Apr 11 14:09:54 2025          ;
+; Quartus Prime Version           ; 23.1std.1 Build 993 05/14/2024 SC Lite Edition ;
+; Revision Name                   ; wrapper_wave_filter                            ;
+; Top-level Entity Name           ; wrapper_wave_filter                            ;
+; Family                          ; Cyclone V                                      ;
+; Logic utilization (in ALMs)     ; N/A                                            ;
+; Total registers                 ; 0                                              ;
+; Total pins                      ; 146                                            ;
+; Total virtual pins              ; 0                                              ;
+; Total block memory bits         ; 0                                              ;
+; Total DSP Blocks                ; 0                                              ;
+; Total HSSI RX PCSs              ; 0                                              ;
+; Total HSSI PMA RX Deserializers ; 0                                              ;
+; Total HSSI TX PCSs              ; 0                                              ;
+; Total HSSI PMA TX Serializers   ; 0                                              ;
+; Total PLLs                      ; 0                                              ;
+; Total DLLs                      ; 0                                              ;
++---------------------------------+------------------------------------------------+
+
+
++-----------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Settings                                                                                               ;
++---------------------------------------------------------------------------------+---------------------+---------------------+
+; Option                                                                          ; Setting             ; Default Value       ;
++---------------------------------------------------------------------------------+---------------------+---------------------+
+; Device                                                                          ; 5CSXFC6D6F31C6      ;                     ;
+; Top-level entity name                                                           ; wrapper_wave_filter ; wrapper_wave_filter ;
+; Family name                                                                     ; Cyclone V           ; Cyclone V           ;
+; Use smart compilation                                                           ; Off                 ; Off                 ;
+; Enable parallel Assembler and Timing Analyzer during compilation                ; On                  ; On                  ;
+; Enable compact report table                                                     ; Off                 ; Off                 ;
+; Restructure Multiplexers                                                        ; Auto                ; Auto                ;
+; MLAB Add Timing Constraints For Mixed-Port Feed-Through Mode Setting Don't Care ; Off                 ; Off                 ;
+; Create Debugging Nodes for IP Cores                                             ; Off                 ; Off                 ;
+; Preserve fewer node names                                                       ; On                  ; On                  ;
+; Intel FPGA IP Evaluation Mode                                                   ; Enable              ; Enable              ;
+; Verilog Version                                                                 ; Verilog_2001        ; Verilog_2001        ;
+; VHDL Version                                                                    ; VHDL_1993           ; VHDL_1993           ;
+; State Machine Processing                                                        ; Auto                ; Auto                ;
+; Safe State Machine                                                              ; Off                 ; Off                 ;
+; Extract Verilog State Machines                                                  ; On                  ; On                  ;
+; Extract VHDL State Machines                                                     ; On                  ; On                  ;
+; Ignore Verilog initial constructs                                               ; Off                 ; Off                 ;
+; Iteration limit for constant Verilog loops                                      ; 5000                ; 5000                ;
+; Iteration limit for non-constant Verilog loops                                  ; 250                 ; 250                 ;
+; Add Pass-Through Logic to Inferred RAMs                                         ; On                  ; On                  ;
+; Infer RAMs from Raw Logic                                                       ; On                  ; On                  ;
+; Parallel Synthesis                                                              ; On                  ; On                  ;
+; DSP Block Balancing                                                             ; Auto                ; Auto                ;
+; NOT Gate Push-Back                                                              ; On                  ; On                  ;
+; Power-Up Don't Care                                                             ; On                  ; On                  ;
+; Remove Redundant Logic Cells                                                    ; Off                 ; Off                 ;
+; Remove Duplicate Registers                                                      ; On                  ; On                  ;
+; Ignore CARRY Buffers                                                            ; Off                 ; Off                 ;
+; Ignore CASCADE Buffers                                                          ; Off                 ; Off                 ;
+; Ignore GLOBAL Buffers                                                           ; Off                 ; Off                 ;
+; Ignore ROW GLOBAL Buffers                                                       ; Off                 ; Off                 ;
+; Ignore LCELL Buffers                                                            ; Off                 ; Off                 ;
+; Ignore SOFT Buffers                                                             ; On                  ; On                  ;
+; Limit AHDL Integers to 32 Bits                                                  ; Off                 ; Off                 ;
+; Optimization Technique                                                          ; Balanced            ; Balanced            ;
+; Carry Chain Length                                                              ; 70                  ; 70                  ;
+; Auto Carry Chains                                                               ; On                  ; On                  ;
+; Auto Open-Drain Pins                                                            ; On                  ; On                  ;
+; Perform WYSIWYG Primitive Resynthesis                                           ; Off                 ; Off                 ;
+; Auto ROM Replacement                                                            ; On                  ; On                  ;
+; Auto RAM Replacement                                                            ; On                  ; On                  ;
+; Auto DSP Block Replacement                                                      ; On                  ; On                  ;
+; Auto Shift Register Replacement                                                 ; Auto                ; Auto                ;
+; Allow Shift Register Merging across Hierarchies                                 ; Auto                ; Auto                ;
+; Auto Clock Enable Replacement                                                   ; On                  ; On                  ;
+; Strict RAM Replacement                                                          ; Off                 ; Off                 ;
+; Allow Synchronous Control Signals                                               ; On                  ; On                  ;
+; Force Use of Synchronous Clear Signals                                          ; Off                 ; Off                 ;
+; Auto Resource Sharing                                                           ; Off                 ; Off                 ;
+; Allow Any RAM Size For Recognition                                              ; Off                 ; Off                 ;
+; Allow Any ROM Size For Recognition                                              ; Off                 ; Off                 ;
+; Allow Any Shift Register Size For Recognition                                   ; Off                 ; Off                 ;
+; Use LogicLock Constraints during Resource Balancing                             ; On                  ; On                  ;
+; Ignore translate_off and synthesis_off directives                               ; Off                 ; Off                 ;
+; Timing-Driven Synthesis                                                         ; On                  ; On                  ;
+; Report Parameter Settings                                                       ; On                  ; On                  ;
+; Report Source Assignments                                                       ; On                  ; On                  ;
+; Report Connectivity Checks                                                      ; On                  ; On                  ;
+; Ignore Maximum Fan-Out Assignments                                              ; Off                 ; Off                 ;
+; Synchronization Register Chain Length                                           ; 3                   ; 3                   ;
+; Power Optimization During Synthesis                                             ; Normal compilation  ; Normal compilation  ;
+; HDL message level                                                               ; Level2              ; Level2              ;
+; Suppress Register Optimization Related Messages                                 ; Off                 ; Off                 ;
+; Number of Removed Registers Reported in Synthesis Report                        ; 5000                ; 5000                ;
+; Number of Swept Nodes Reported in Synthesis Report                              ; 5000                ; 5000                ;
+; Number of Inverted Registers Reported in Synthesis Report                       ; 100                 ; 100                 ;
+; Clock MUX Protection                                                            ; On                  ; On                  ;
+; Auto Gated Clock Conversion                                                     ; Off                 ; Off                 ;
+; Block Design Naming                                                             ; Auto                ; Auto                ;
+; SDC constraint protection                                                       ; Off                 ; Off                 ;
+; Synthesis Effort                                                                ; Auto                ; Auto                ;
+; Shift Register Replacement - Allow Asynchronous Clear Signal                    ; On                  ; On                  ;
+; Pre-Mapping Resynthesis Optimization                                            ; Off                 ; Off                 ;
+; Analysis & Synthesis Message Level                                              ; Medium              ; Medium              ;
+; Disable Register Merging Across Hierarchies                                     ; Auto                ; Auto                ;
+; Resource Aware Inference For Block RAM                                          ; On                  ; On                  ;
+; Automatic Parallel Synthesis                                                    ; On                  ; On                  ;
+; Partial Reconfiguration Bitstream ID                                            ; Off                 ; Off                 ;
++---------------------------------------------------------------------------------+---------------------+---------------------+
+
+
++------------------------------------------+
+; Parallel Compilation                     ;
++----------------------------+-------------+
+; Processors                 ; Number      ;
++----------------------------+-------------+
+; Number detected on machine ; 4           ;
+; Maximum allowed            ; 2           ;
+;                            ;             ;
+; Average used               ; 1.00        ;
+; Maximum used               ; 1           ;
+;                            ;             ;
+; Usage by Processor         ; % Time Used ;
+;     Processor 1            ; 100.0%      ;
++----------------------------+-------------+
+
+
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Source Files Read                                                                                                                                                                                                                ;
++--------------------------------------------------------------------+-----------------+---------------------------------------------+--------------------------------------------------------------------------------------------------------+---------+
+; File Name with User-Entered Path                                   ; Used in Netlist ; File Type                                   ; File Name with Absolute Path                                                                           ; Library ;
++--------------------------------------------------------------------+-----------------+---------------------------------------------+--------------------------------------------------------------------------------------------------------+---------+
+; wrapper_wave_filter.v                                              ; yes             ; User Verilog HDL File                       ; D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v                                              ;         ;
+; iir_pkg.sv                                                         ; yes             ; User SystemVerilog HDL File                 ; D:/BKU/newDSPFPGA/wave_filter_vers3/iir_pkg.sv                                                         ;         ;
+; cascade_sos_iir_filter.sv                                          ; yes             ; User SystemVerilog HDL File                 ; D:/BKU/newDSPFPGA/wave_filter_vers3/cascade_sos_iir_filter.sv                                          ;         ;
+; samples/matlabs/iir_tdfii_coeff_11tap_2k_vers9/iir_sos_nxl_n_1.hex ; yes             ; Auto-Found Hexadecimal (Intel-Format) File  ; D:/BKU/newDSPFPGA/wave_filter_vers3/samples/matlabs/iir_tdfii_coeff_11tap_2k_vers9/iir_sos_nxl_n_1.hex ;         ;
+; samples/matlabs/iir_tdfii_coeff_11tap_2k_vers9/iir_sos_nxl_n_6.hex ; yes             ; Auto-Found Hexadecimal (Intel-Format) File  ; D:/BKU/newDSPFPGA/wave_filter_vers3/samples/matlabs/iir_tdfii_coeff_11tap_2k_vers9/iir_sos_nxl_n_6.hex ;         ;
+; samples/matlabs/iir_tdfii_coeff_11tap_2k_vers9/iir_sos_nxl_n_2.hex ; yes             ; Auto-Found Hexadecimal (Intel-Format) File  ; D:/BKU/newDSPFPGA/wave_filter_vers3/samples/matlabs/iir_tdfii_coeff_11tap_2k_vers9/iir_sos_nxl_n_2.hex ;         ;
+; samples/matlabs/iir_tdfii_coeff_11tap_2k_vers9/iir_sos_nxl_n_5.hex ; yes             ; Auto-Found Hexadecimal (Intel-Format) File  ; D:/BKU/newDSPFPGA/wave_filter_vers3/samples/matlabs/iir_tdfii_coeff_11tap_2k_vers9/iir_sos_nxl_n_5.hex ;         ;
+; samples/matlabs/iir_tdfii_coeff_11tap_2k_vers9/iir_sos_nxl_n_4.hex ; yes             ; Auto-Found Hexadecimal (Intel-Format) File  ; D:/BKU/newDSPFPGA/wave_filter_vers3/samples/matlabs/iir_tdfii_coeff_11tap_2k_vers9/iir_sos_nxl_n_4.hex ;         ;
+; samples/matlabs/iir_tdfii_coeff_11tap_2k_vers9/iir_sos_nxl_n_3.hex ; yes             ; Auto-Found Hexadecimal (Intel-Format) File  ; D:/BKU/newDSPFPGA/wave_filter_vers3/samples/matlabs/iir_tdfii_coeff_11tap_2k_vers9/iir_sos_nxl_n_3.hex ;         ;
++--------------------------------------------------------------------+-----------------+---------------------------------------------+--------------------------------------------------------------------------------------------------------+---------+
+
+
++-----------------------------------------------------------------+
+; Analysis & Synthesis Resource Usage Summary                     ;
++---------------------------------------------+-------------------+
+; Resource                                    ; Usage             ;
++---------------------------------------------+-------------------+
+; Estimate of Logic utilization (ALMs needed) ; 0                 ;
+;                                             ;                   ;
+; Combinational ALUT usage for logic          ; 0                 ;
+;     -- 7 input functions                    ; 0                 ;
+;     -- 6 input functions                    ; 0                 ;
+;     -- 5 input functions                    ; 0                 ;
+;     -- 4 input functions                    ; 0                 ;
+;     -- <=3 input functions                  ; 0                 ;
+;                                             ;                   ;
+; Dedicated logic registers                   ; 0                 ;
+;                                             ;                   ;
+; I/O pins                                    ; 146               ;
+;                                             ;                   ;
+; Total DSP Blocks                            ; 0                 ;
+;                                             ;                   ;
+; Maximum fan-out node                        ; DRAM_DQ[0]~output ;
+; Maximum fan-out                             ; 1                 ;
+; Total fan-out                               ; 166               ;
+; Average fan-out                             ; 0.53              ;
++---------------------------------------------+-------------------+
+
+
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Resource Utilization by Entity                                                                                                                                             ;
++----------------------------+---------------------+---------------------------+-------------------+------------+------+--------------+----------------------+---------------------+--------------+
+; Compilation Hierarchy Node ; Combinational ALUTs ; Dedicated Logic Registers ; Block Memory Bits ; DSP Blocks ; Pins ; Virtual Pins ; Full Hierarchy Name  ; Entity Name         ; Library Name ;
++----------------------------+---------------------+---------------------------+-------------------+------------+------+--------------+----------------------+---------------------+--------------+
+; |wrapper_wave_filter       ; 0 (0)               ; 0 (0)                     ; 0                 ; 0          ; 146  ; 0            ; |wrapper_wave_filter ; wrapper_wave_filter ; work         ;
++----------------------------+---------------------+---------------------------+-------------------+------------+------+--------------+----------------------+---------------------+--------------+
+Note: For table entries with two numbers listed, the numbers in parentheses indicate the number of resources of the given type used by the specific entity alone. The numbers listed outside of parentheses indicate the total resources of the given type used by the specific entity and all of its sub-entities in the hierarchy.
+
+
++------------------------------------------------------+
+; General Register Statistics                          ;
++----------------------------------------------+-------+
+; Statistic                                    ; Value ;
++----------------------------------------------+-------+
+; Total registers                              ; 0     ;
+; Number of registers using Synchronous Clear  ; 0     ;
+; Number of registers using Synchronous Load   ; 0     ;
+; Number of registers using Asynchronous Clear ; 0     ;
+; Number of registers using Asynchronous Load  ; 0     ;
+; Number of registers using Clock Enable       ; 0     ;
+; Number of registers using Preset             ; 0     ;
++----------------------------------------------+-------+
+
+
++-------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut ;
++----------------+-------+------------------------------------------------+
+; Parameter Name ; Value ; Type                                           ;
++----------------+-------+------------------------------------------------+
+; WD             ; 24    ; Signed Integer                                 ;
+; SOS_NUM        ; 6     ; Signed Integer                                 ;
+; IIR_WD         ; 32    ; Signed Integer                                 ;
++----------------+-------+------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|sos_coeff_gen_from_files:COFF ;
++----------------+-------+------------------------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                                         ;
++----------------+-------+------------------------------------------------------------------------------+
+; WD             ; 24    ; Signed Integer                                                               ;
+; SOS_NUM        ; 6     ; Signed Integer                                                               ;
++----------------+-------+------------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-----------------------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[1].SOS ;
++----------------+-------+----------------------------------------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                                                         ;
++----------------+-------+----------------------------------------------------------------------------------------------+
+; IIR_WD         ; 32    ; Signed Integer                                                                               ;
++----------------+-------+----------------------------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-------------------------------------------------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[1].SOS|filter_mul_n_shift:MUL_W0 ;
++----------------+-------+------------------------------------------------------------------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                                                                                   ;
++----------------+-------+------------------------------------------------------------------------------------------------------------------------+
+; WD             ; 32    ; Signed Integer                                                                                                         ;
+; SHIFT_NUM      ; 20    ; Signed Integer                                                                                                         ;
++----------------+-------+------------------------------------------------------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++--------------------------------------------------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[1].SOS|filter_mul_n_shift:MUL_W1A ;
++----------------+-------+-------------------------------------------------------------------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                                                                                    ;
++----------------+-------+-------------------------------------------------------------------------------------------------------------------------+
+; WD             ; 32    ; Signed Integer                                                                                                          ;
+; SHIFT_NUM      ; 20    ; Signed Integer                                                                                                          ;
++----------------+-------+-------------------------------------------------------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++--------------------------------------------------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[1].SOS|filter_mul_n_shift:MUL_W1B ;
++----------------+-------+-------------------------------------------------------------------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                                                                                    ;
++----------------+-------+-------------------------------------------------------------------------------------------------------------------------+
+; WD             ; 32    ; Signed Integer                                                                                                          ;
+; SHIFT_NUM      ; 20    ; Signed Integer                                                                                                          ;
++----------------+-------+-------------------------------------------------------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++--------------------------------------------------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[1].SOS|filter_mul_n_shift:MUL_W2A ;
++----------------+-------+-------------------------------------------------------------------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                                                                                    ;
++----------------+-------+-------------------------------------------------------------------------------------------------------------------------+
+; WD             ; 32    ; Signed Integer                                                                                                          ;
+; SHIFT_NUM      ; 20    ; Signed Integer                                                                                                          ;
++----------------+-------+-------------------------------------------------------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++--------------------------------------------------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[1].SOS|filter_mul_n_shift:MUL_W2B ;
++----------------+-------+-------------------------------------------------------------------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                                                                                    ;
++----------------+-------+-------------------------------------------------------------------------------------------------------------------------+
+; WD             ; 32    ; Signed Integer                                                                                                          ;
+; SHIFT_NUM      ; 20    ; Signed Integer                                                                                                          ;
++----------------+-------+-------------------------------------------------------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-----------------------------------------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[1].SOS|filter_add:ADD_W0 ;
++----------------+-------+----------------------------------------------------------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                                                                           ;
++----------------+-------+----------------------------------------------------------------------------------------------------------------+
+; WD             ; 32    ; Signed Integer                                                                                                 ;
++----------------+-------+----------------------------------------------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-----------------------------------------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[1].SOS|filter_add:ADD_Y0 ;
++----------------+-------+----------------------------------------------------------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                                                                           ;
++----------------+-------+----------------------------------------------------------------------------------------------------------------+
+; WD             ; 32    ; Signed Integer                                                                                                 ;
++----------------+-------+----------------------------------------------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-------------------------------------------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[1].SOS|filter_add:ADD_W21A ;
++----------------+-------+------------------------------------------------------------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                                                                             ;
++----------------+-------+------------------------------------------------------------------------------------------------------------------+
+; WD             ; 32    ; Signed Integer                                                                                                   ;
++----------------+-------+------------------------------------------------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-------------------------------------------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[1].SOS|filter_add:ADD_W21B ;
++----------------+-------+------------------------------------------------------------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                                                                             ;
++----------------+-------+------------------------------------------------------------------------------------------------------------------+
+; WD             ; 32    ; Signed Integer                                                                                                   ;
++----------------+-------+------------------------------------------------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++---------------------------------------------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[1].SOS|filter_delay:DELAY_01 ;
++----------------+-------+--------------------------------------------------------------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                                                                               ;
++----------------+-------+--------------------------------------------------------------------------------------------------------------------+
+; WD             ; 32    ; Signed Integer                                                                                                     ;
++----------------+-------+--------------------------------------------------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++---------------------------------------------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[1].SOS|filter_delay:DELAY_12 ;
++----------------+-------+--------------------------------------------------------------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                                                                               ;
++----------------+-------+--------------------------------------------------------------------------------------------------------------------+
+; WD             ; 32    ; Signed Integer                                                                                                     ;
++----------------+-------+--------------------------------------------------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-----------------------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[2].SOS ;
++----------------+-------+----------------------------------------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                                                         ;
++----------------+-------+----------------------------------------------------------------------------------------------+
+; IIR_WD         ; 32    ; Signed Integer                                                                               ;
++----------------+-------+----------------------------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-------------------------------------------------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[2].SOS|filter_mul_n_shift:MUL_W0 ;
++----------------+-------+------------------------------------------------------------------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                                                                                   ;
++----------------+-------+------------------------------------------------------------------------------------------------------------------------+
+; WD             ; 32    ; Signed Integer                                                                                                         ;
+; SHIFT_NUM      ; 20    ; Signed Integer                                                                                                         ;
++----------------+-------+------------------------------------------------------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++--------------------------------------------------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[2].SOS|filter_mul_n_shift:MUL_W1A ;
++----------------+-------+-------------------------------------------------------------------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                                                                                    ;
++----------------+-------+-------------------------------------------------------------------------------------------------------------------------+
+; WD             ; 32    ; Signed Integer                                                                                                          ;
+; SHIFT_NUM      ; 20    ; Signed Integer                                                                                                          ;
++----------------+-------+-------------------------------------------------------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++--------------------------------------------------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[2].SOS|filter_mul_n_shift:MUL_W1B ;
++----------------+-------+-------------------------------------------------------------------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                                                                                    ;
++----------------+-------+-------------------------------------------------------------------------------------------------------------------------+
+; WD             ; 32    ; Signed Integer                                                                                                          ;
+; SHIFT_NUM      ; 20    ; Signed Integer                                                                                                          ;
++----------------+-------+-------------------------------------------------------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++--------------------------------------------------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[2].SOS|filter_mul_n_shift:MUL_W2A ;
++----------------+-------+-------------------------------------------------------------------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                                                                                    ;
++----------------+-------+-------------------------------------------------------------------------------------------------------------------------+
+; WD             ; 32    ; Signed Integer                                                                                                          ;
+; SHIFT_NUM      ; 20    ; Signed Integer                                                                                                          ;
++----------------+-------+-------------------------------------------------------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++--------------------------------------------------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[2].SOS|filter_mul_n_shift:MUL_W2B ;
++----------------+-------+-------------------------------------------------------------------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                                                                                    ;
++----------------+-------+-------------------------------------------------------------------------------------------------------------------------+
+; WD             ; 32    ; Signed Integer                                                                                                          ;
+; SHIFT_NUM      ; 20    ; Signed Integer                                                                                                          ;
++----------------+-------+-------------------------------------------------------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-----------------------------------------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[2].SOS|filter_add:ADD_W0 ;
++----------------+-------+----------------------------------------------------------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                                                                           ;
++----------------+-------+----------------------------------------------------------------------------------------------------------------+
+; WD             ; 32    ; Signed Integer                                                                                                 ;
++----------------+-------+----------------------------------------------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-----------------------------------------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[2].SOS|filter_add:ADD_Y0 ;
++----------------+-------+----------------------------------------------------------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                                                                           ;
++----------------+-------+----------------------------------------------------------------------------------------------------------------+
+; WD             ; 32    ; Signed Integer                                                                                                 ;
++----------------+-------+----------------------------------------------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-------------------------------------------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[2].SOS|filter_add:ADD_W21A ;
++----------------+-------+------------------------------------------------------------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                                                                             ;
++----------------+-------+------------------------------------------------------------------------------------------------------------------+
+; WD             ; 32    ; Signed Integer                                                                                                   ;
++----------------+-------+------------------------------------------------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-------------------------------------------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[2].SOS|filter_add:ADD_W21B ;
++----------------+-------+------------------------------------------------------------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                                                                             ;
++----------------+-------+------------------------------------------------------------------------------------------------------------------+
+; WD             ; 32    ; Signed Integer                                                                                                   ;
++----------------+-------+------------------------------------------------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++---------------------------------------------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[2].SOS|filter_delay:DELAY_01 ;
++----------------+-------+--------------------------------------------------------------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                                                                               ;
++----------------+-------+--------------------------------------------------------------------------------------------------------------------+
+; WD             ; 32    ; Signed Integer                                                                                                     ;
++----------------+-------+--------------------------------------------------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++---------------------------------------------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[2].SOS|filter_delay:DELAY_12 ;
++----------------+-------+--------------------------------------------------------------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                                                                               ;
++----------------+-------+--------------------------------------------------------------------------------------------------------------------+
+; WD             ; 32    ; Signed Integer                                                                                                     ;
++----------------+-------+--------------------------------------------------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-----------------------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[3].SOS ;
++----------------+-------+----------------------------------------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                                                         ;
++----------------+-------+----------------------------------------------------------------------------------------------+
+; IIR_WD         ; 32    ; Signed Integer                                                                               ;
++----------------+-------+----------------------------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-------------------------------------------------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[3].SOS|filter_mul_n_shift:MUL_W0 ;
++----------------+-------+------------------------------------------------------------------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                                                                                   ;
++----------------+-------+------------------------------------------------------------------------------------------------------------------------+
+; WD             ; 32    ; Signed Integer                                                                                                         ;
+; SHIFT_NUM      ; 20    ; Signed Integer                                                                                                         ;
++----------------+-------+------------------------------------------------------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++--------------------------------------------------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[3].SOS|filter_mul_n_shift:MUL_W1A ;
++----------------+-------+-------------------------------------------------------------------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                                                                                    ;
++----------------+-------+-------------------------------------------------------------------------------------------------------------------------+
+; WD             ; 32    ; Signed Integer                                                                                                          ;
+; SHIFT_NUM      ; 20    ; Signed Integer                                                                                                          ;
++----------------+-------+-------------------------------------------------------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++--------------------------------------------------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[3].SOS|filter_mul_n_shift:MUL_W1B ;
++----------------+-------+-------------------------------------------------------------------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                                                                                    ;
++----------------+-------+-------------------------------------------------------------------------------------------------------------------------+
+; WD             ; 32    ; Signed Integer                                                                                                          ;
+; SHIFT_NUM      ; 20    ; Signed Integer                                                                                                          ;
++----------------+-------+-------------------------------------------------------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++--------------------------------------------------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[3].SOS|filter_mul_n_shift:MUL_W2A ;
++----------------+-------+-------------------------------------------------------------------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                                                                                    ;
++----------------+-------+-------------------------------------------------------------------------------------------------------------------------+
+; WD             ; 32    ; Signed Integer                                                                                                          ;
+; SHIFT_NUM      ; 20    ; Signed Integer                                                                                                          ;
++----------------+-------+-------------------------------------------------------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++--------------------------------------------------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[3].SOS|filter_mul_n_shift:MUL_W2B ;
++----------------+-------+-------------------------------------------------------------------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                                                                                    ;
++----------------+-------+-------------------------------------------------------------------------------------------------------------------------+
+; WD             ; 32    ; Signed Integer                                                                                                          ;
+; SHIFT_NUM      ; 20    ; Signed Integer                                                                                                          ;
++----------------+-------+-------------------------------------------------------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-----------------------------------------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[3].SOS|filter_add:ADD_W0 ;
++----------------+-------+----------------------------------------------------------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                                                                           ;
++----------------+-------+----------------------------------------------------------------------------------------------------------------+
+; WD             ; 32    ; Signed Integer                                                                                                 ;
++----------------+-------+----------------------------------------------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-----------------------------------------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[3].SOS|filter_add:ADD_Y0 ;
++----------------+-------+----------------------------------------------------------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                                                                           ;
++----------------+-------+----------------------------------------------------------------------------------------------------------------+
+; WD             ; 32    ; Signed Integer                                                                                                 ;
++----------------+-------+----------------------------------------------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-------------------------------------------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[3].SOS|filter_add:ADD_W21A ;
++----------------+-------+------------------------------------------------------------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                                                                             ;
++----------------+-------+------------------------------------------------------------------------------------------------------------------+
+; WD             ; 32    ; Signed Integer                                                                                                   ;
++----------------+-------+------------------------------------------------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-------------------------------------------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[3].SOS|filter_add:ADD_W21B ;
++----------------+-------+------------------------------------------------------------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                                                                             ;
++----------------+-------+------------------------------------------------------------------------------------------------------------------+
+; WD             ; 32    ; Signed Integer                                                                                                   ;
++----------------+-------+------------------------------------------------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++---------------------------------------------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[3].SOS|filter_delay:DELAY_01 ;
++----------------+-------+--------------------------------------------------------------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                                                                               ;
++----------------+-------+--------------------------------------------------------------------------------------------------------------------+
+; WD             ; 32    ; Signed Integer                                                                                                     ;
++----------------+-------+--------------------------------------------------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++---------------------------------------------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[3].SOS|filter_delay:DELAY_12 ;
++----------------+-------+--------------------------------------------------------------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                                                                               ;
++----------------+-------+--------------------------------------------------------------------------------------------------------------------+
+; WD             ; 32    ; Signed Integer                                                                                                     ;
++----------------+-------+--------------------------------------------------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-----------------------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[4].SOS ;
++----------------+-------+----------------------------------------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                                                         ;
++----------------+-------+----------------------------------------------------------------------------------------------+
+; IIR_WD         ; 32    ; Signed Integer                                                                               ;
++----------------+-------+----------------------------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-------------------------------------------------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[4].SOS|filter_mul_n_shift:MUL_W0 ;
++----------------+-------+------------------------------------------------------------------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                                                                                   ;
++----------------+-------+------------------------------------------------------------------------------------------------------------------------+
+; WD             ; 32    ; Signed Integer                                                                                                         ;
+; SHIFT_NUM      ; 20    ; Signed Integer                                                                                                         ;
++----------------+-------+------------------------------------------------------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++--------------------------------------------------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[4].SOS|filter_mul_n_shift:MUL_W1A ;
++----------------+-------+-------------------------------------------------------------------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                                                                                    ;
++----------------+-------+-------------------------------------------------------------------------------------------------------------------------+
+; WD             ; 32    ; Signed Integer                                                                                                          ;
+; SHIFT_NUM      ; 20    ; Signed Integer                                                                                                          ;
++----------------+-------+-------------------------------------------------------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++--------------------------------------------------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[4].SOS|filter_mul_n_shift:MUL_W1B ;
++----------------+-------+-------------------------------------------------------------------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                                                                                    ;
++----------------+-------+-------------------------------------------------------------------------------------------------------------------------+
+; WD             ; 32    ; Signed Integer                                                                                                          ;
+; SHIFT_NUM      ; 20    ; Signed Integer                                                                                                          ;
++----------------+-------+-------------------------------------------------------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++--------------------------------------------------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[4].SOS|filter_mul_n_shift:MUL_W2A ;
++----------------+-------+-------------------------------------------------------------------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                                                                                    ;
++----------------+-------+-------------------------------------------------------------------------------------------------------------------------+
+; WD             ; 32    ; Signed Integer                                                                                                          ;
+; SHIFT_NUM      ; 20    ; Signed Integer                                                                                                          ;
++----------------+-------+-------------------------------------------------------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++--------------------------------------------------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[4].SOS|filter_mul_n_shift:MUL_W2B ;
++----------------+-------+-------------------------------------------------------------------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                                                                                    ;
++----------------+-------+-------------------------------------------------------------------------------------------------------------------------+
+; WD             ; 32    ; Signed Integer                                                                                                          ;
+; SHIFT_NUM      ; 20    ; Signed Integer                                                                                                          ;
++----------------+-------+-------------------------------------------------------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-----------------------------------------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[4].SOS|filter_add:ADD_W0 ;
++----------------+-------+----------------------------------------------------------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                                                                           ;
++----------------+-------+----------------------------------------------------------------------------------------------------------------+
+; WD             ; 32    ; Signed Integer                                                                                                 ;
++----------------+-------+----------------------------------------------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-----------------------------------------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[4].SOS|filter_add:ADD_Y0 ;
++----------------+-------+----------------------------------------------------------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                                                                           ;
++----------------+-------+----------------------------------------------------------------------------------------------------------------+
+; WD             ; 32    ; Signed Integer                                                                                                 ;
++----------------+-------+----------------------------------------------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-------------------------------------------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[4].SOS|filter_add:ADD_W21A ;
++----------------+-------+------------------------------------------------------------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                                                                             ;
++----------------+-------+------------------------------------------------------------------------------------------------------------------+
+; WD             ; 32    ; Signed Integer                                                                                                   ;
++----------------+-------+------------------------------------------------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-------------------------------------------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[4].SOS|filter_add:ADD_W21B ;
++----------------+-------+------------------------------------------------------------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                                                                             ;
++----------------+-------+------------------------------------------------------------------------------------------------------------------+
+; WD             ; 32    ; Signed Integer                                                                                                   ;
++----------------+-------+------------------------------------------------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++---------------------------------------------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[4].SOS|filter_delay:DELAY_01 ;
++----------------+-------+--------------------------------------------------------------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                                                                               ;
++----------------+-------+--------------------------------------------------------------------------------------------------------------------+
+; WD             ; 32    ; Signed Integer                                                                                                     ;
++----------------+-------+--------------------------------------------------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++---------------------------------------------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[4].SOS|filter_delay:DELAY_12 ;
++----------------+-------+--------------------------------------------------------------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                                                                               ;
++----------------+-------+--------------------------------------------------------------------------------------------------------------------+
+; WD             ; 32    ; Signed Integer                                                                                                     ;
++----------------+-------+--------------------------------------------------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-----------------------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[5].SOS ;
++----------------+-------+----------------------------------------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                                                         ;
++----------------+-------+----------------------------------------------------------------------------------------------+
+; IIR_WD         ; 32    ; Signed Integer                                                                               ;
++----------------+-------+----------------------------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-------------------------------------------------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[5].SOS|filter_mul_n_shift:MUL_W0 ;
++----------------+-------+------------------------------------------------------------------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                                                                                   ;
++----------------+-------+------------------------------------------------------------------------------------------------------------------------+
+; WD             ; 32    ; Signed Integer                                                                                                         ;
+; SHIFT_NUM      ; 20    ; Signed Integer                                                                                                         ;
++----------------+-------+------------------------------------------------------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++--------------------------------------------------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[5].SOS|filter_mul_n_shift:MUL_W1A ;
++----------------+-------+-------------------------------------------------------------------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                                                                                    ;
++----------------+-------+-------------------------------------------------------------------------------------------------------------------------+
+; WD             ; 32    ; Signed Integer                                                                                                          ;
+; SHIFT_NUM      ; 20    ; Signed Integer                                                                                                          ;
++----------------+-------+-------------------------------------------------------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++--------------------------------------------------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[5].SOS|filter_mul_n_shift:MUL_W1B ;
++----------------+-------+-------------------------------------------------------------------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                                                                                    ;
++----------------+-------+-------------------------------------------------------------------------------------------------------------------------+
+; WD             ; 32    ; Signed Integer                                                                                                          ;
+; SHIFT_NUM      ; 20    ; Signed Integer                                                                                                          ;
++----------------+-------+-------------------------------------------------------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++--------------------------------------------------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[5].SOS|filter_mul_n_shift:MUL_W2A ;
++----------------+-------+-------------------------------------------------------------------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                                                                                    ;
++----------------+-------+-------------------------------------------------------------------------------------------------------------------------+
+; WD             ; 32    ; Signed Integer                                                                                                          ;
+; SHIFT_NUM      ; 20    ; Signed Integer                                                                                                          ;
++----------------+-------+-------------------------------------------------------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++--------------------------------------------------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[5].SOS|filter_mul_n_shift:MUL_W2B ;
++----------------+-------+-------------------------------------------------------------------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                                                                                    ;
++----------------+-------+-------------------------------------------------------------------------------------------------------------------------+
+; WD             ; 32    ; Signed Integer                                                                                                          ;
+; SHIFT_NUM      ; 20    ; Signed Integer                                                                                                          ;
++----------------+-------+-------------------------------------------------------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-----------------------------------------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[5].SOS|filter_add:ADD_W0 ;
++----------------+-------+----------------------------------------------------------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                                                                           ;
++----------------+-------+----------------------------------------------------------------------------------------------------------------+
+; WD             ; 32    ; Signed Integer                                                                                                 ;
++----------------+-------+----------------------------------------------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-----------------------------------------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[5].SOS|filter_add:ADD_Y0 ;
++----------------+-------+----------------------------------------------------------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                                                                           ;
++----------------+-------+----------------------------------------------------------------------------------------------------------------+
+; WD             ; 32    ; Signed Integer                                                                                                 ;
++----------------+-------+----------------------------------------------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-------------------------------------------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[5].SOS|filter_add:ADD_W21A ;
++----------------+-------+------------------------------------------------------------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                                                                             ;
++----------------+-------+------------------------------------------------------------------------------------------------------------------+
+; WD             ; 32    ; Signed Integer                                                                                                   ;
++----------------+-------+------------------------------------------------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-------------------------------------------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[5].SOS|filter_add:ADD_W21B ;
++----------------+-------+------------------------------------------------------------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                                                                             ;
++----------------+-------+------------------------------------------------------------------------------------------------------------------+
+; WD             ; 32    ; Signed Integer                                                                                                   ;
++----------------+-------+------------------------------------------------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++---------------------------------------------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[5].SOS|filter_delay:DELAY_01 ;
++----------------+-------+--------------------------------------------------------------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                                                                               ;
++----------------+-------+--------------------------------------------------------------------------------------------------------------------+
+; WD             ; 32    ; Signed Integer                                                                                                     ;
++----------------+-------+--------------------------------------------------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++---------------------------------------------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[5].SOS|filter_delay:DELAY_12 ;
++----------------+-------+--------------------------------------------------------------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                                                                               ;
++----------------+-------+--------------------------------------------------------------------------------------------------------------------+
+; WD             ; 32    ; Signed Integer                                                                                                     ;
++----------------+-------+--------------------------------------------------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-----------------------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[6].SOS ;
++----------------+-------+----------------------------------------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                                                         ;
++----------------+-------+----------------------------------------------------------------------------------------------+
+; IIR_WD         ; 32    ; Signed Integer                                                                               ;
++----------------+-------+----------------------------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-------------------------------------------------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[6].SOS|filter_mul_n_shift:MUL_W0 ;
++----------------+-------+------------------------------------------------------------------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                                                                                   ;
++----------------+-------+------------------------------------------------------------------------------------------------------------------------+
+; WD             ; 32    ; Signed Integer                                                                                                         ;
+; SHIFT_NUM      ; 20    ; Signed Integer                                                                                                         ;
++----------------+-------+------------------------------------------------------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++--------------------------------------------------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[6].SOS|filter_mul_n_shift:MUL_W1A ;
++----------------+-------+-------------------------------------------------------------------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                                                                                    ;
++----------------+-------+-------------------------------------------------------------------------------------------------------------------------+
+; WD             ; 32    ; Signed Integer                                                                                                          ;
+; SHIFT_NUM      ; 20    ; Signed Integer                                                                                                          ;
++----------------+-------+-------------------------------------------------------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++--------------------------------------------------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[6].SOS|filter_mul_n_shift:MUL_W1B ;
++----------------+-------+-------------------------------------------------------------------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                                                                                    ;
++----------------+-------+-------------------------------------------------------------------------------------------------------------------------+
+; WD             ; 32    ; Signed Integer                                                                                                          ;
+; SHIFT_NUM      ; 20    ; Signed Integer                                                                                                          ;
++----------------+-------+-------------------------------------------------------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++--------------------------------------------------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[6].SOS|filter_mul_n_shift:MUL_W2A ;
++----------------+-------+-------------------------------------------------------------------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                                                                                    ;
++----------------+-------+-------------------------------------------------------------------------------------------------------------------------+
+; WD             ; 32    ; Signed Integer                                                                                                          ;
+; SHIFT_NUM      ; 20    ; Signed Integer                                                                                                          ;
++----------------+-------+-------------------------------------------------------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++--------------------------------------------------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[6].SOS|filter_mul_n_shift:MUL_W2B ;
++----------------+-------+-------------------------------------------------------------------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                                                                                    ;
++----------------+-------+-------------------------------------------------------------------------------------------------------------------------+
+; WD             ; 32    ; Signed Integer                                                                                                          ;
+; SHIFT_NUM      ; 20    ; Signed Integer                                                                                                          ;
++----------------+-------+-------------------------------------------------------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-----------------------------------------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[6].SOS|filter_add:ADD_W0 ;
++----------------+-------+----------------------------------------------------------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                                                                           ;
++----------------+-------+----------------------------------------------------------------------------------------------------------------+
+; WD             ; 32    ; Signed Integer                                                                                                 ;
++----------------+-------+----------------------------------------------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-----------------------------------------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[6].SOS|filter_add:ADD_Y0 ;
++----------------+-------+----------------------------------------------------------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                                                                           ;
++----------------+-------+----------------------------------------------------------------------------------------------------------------+
+; WD             ; 32    ; Signed Integer                                                                                                 ;
++----------------+-------+----------------------------------------------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-------------------------------------------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[6].SOS|filter_add:ADD_W21A ;
++----------------+-------+------------------------------------------------------------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                                                                             ;
++----------------+-------+------------------------------------------------------------------------------------------------------------------+
+; WD             ; 32    ; Signed Integer                                                                                                   ;
++----------------+-------+------------------------------------------------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-------------------------------------------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[6].SOS|filter_add:ADD_W21B ;
++----------------+-------+------------------------------------------------------------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                                                                             ;
++----------------+-------+------------------------------------------------------------------------------------------------------------------+
+; WD             ; 32    ; Signed Integer                                                                                                   ;
++----------------+-------+------------------------------------------------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++---------------------------------------------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[6].SOS|filter_delay:DELAY_01 ;
++----------------+-------+--------------------------------------------------------------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                                                                               ;
++----------------+-------+--------------------------------------------------------------------------------------------------------------------+
+; WD             ; 32    ; Signed Integer                                                                                                     ;
++----------------+-------+--------------------------------------------------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++---------------------------------------------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[6].SOS|filter_delay:DELAY_12 ;
++----------------+-------+--------------------------------------------------------------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                                                                               ;
++----------------+-------+--------------------------------------------------------------------------------------------------------------------+
+; WD             ; 32    ; Signed Integer                                                                                                     ;
++----------------+-------+--------------------------------------------------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++--------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: cascade_sos_iir_filter:dut|signed_sample_extend:IN_EXTEND ;
++----------------+-------+-------------------------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                                          ;
++----------------+-------+-------------------------------------------------------------------------------+
+; S_WD           ; 24    ; Signed Integer                                                                ;
+; L_WD           ; 32    ; Signed Integer                                                                ;
++----------------+-------+-------------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++---------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "cascade_sos_iir_filter:dut|signed_sample_extend:IN_EXTEND" ;
++----------+-------+----------+---------------------------------------------------------+
+; Port     ; Type  ; Severity ; Details                                                 ;
++----------+-------+----------+---------------------------------------------------------+
+; signed_i ; Input ; Info     ; Stuck at VCC                                            ;
++----------+-------+----------+---------------------------------------------------------+
+
+
++-----------------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[6].SOS"                        ;
++-------------------+--------+----------+-------------------------------------------------------------------------------------+
+; Port              ; Type   ; Severity ; Details                                                                             ;
++-------------------+--------+----------+-------------------------------------------------------------------------------------+
+; respond_o[31..24] ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++-------------------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++----------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "cascade_sos_iir_filter:dut"                                                         ;
++------+--------+----------+-------------------------------------------------------------------------------------+
+; Port ; Type   ; Severity ; Details                                                                             ;
++------+--------+----------+-------------------------------------------------------------------------------------+
+; OUT  ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++-----------------------------------------------------+
+; Post-Synthesis Netlist Statistics for Top Partition ;
++-----------------------+-----------------------------+
+; Type                  ; Count                       ;
++-----------------------+-----------------------------+
+; arriav_io_obuf        ; 20                          ;
+; arriav_lcell_comb     ; 1                           ;
+;     normal            ; 1                           ;
+;         0 data inputs ; 1                           ;
+; boundary_port         ; 146                         ;
+;                       ;                             ;
+; Max LUT depth         ; 0.00                        ;
+; Average LUT depth     ; 0.00                        ;
++-----------------------+-----------------------------+
+
+
++-------------------------------+
+; Elapsed Time Per Partition    ;
++----------------+--------------+
+; Partition Name ; Elapsed Time ;
++----------------+--------------+
+; Top            ; 00:00:00     ;
++----------------+--------------+
+
+
++-------------------------------+
+; Analysis & Synthesis Messages ;
++-------------------------------+
+Info: *******************************************************************
+Info: Running Quartus Prime Analysis & Synthesis
+    Info: Version 23.1std.1 Build 993 05/14/2024 SC Lite Edition
+    Info: Processing started: Fri Apr 11 14:09:16 2025
+Info: Command: quartus_map --read_settings_files=on --write_settings_files=off wrapper_wave_filter -c wrapper_wave_filter
+Warning (18236): Number of processors has not been specified which may cause overloading on shared machines.  Set the global assignment NUM_PARALLEL_PROCESSORS in your QSF to an appropriate value for best performance.
+Info (20030): Parallel compilation is enabled and will use 2 of the 2 processors detected
+Info (12021): Found 1 design units, including 1 entities, in source file wrapper_wave_filter.v
+    Info (12023): Found entity 1: wrapper_wave_filter File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 6
+Info (12021): Found 1 design units, including 1 entities, in source file tb_iir.sv
+    Info (12023): Found entity 1: tb_IIR File: D:/BKU/newDSPFPGA/wave_filter_vers3/tb_IIR.sv Line: 3
+Info (12021): Found 1 design units, including 0 entities, in source file iir_pkg.sv
+    Info (12022): Found design unit 1: iir_pkg (SystemVerilog) File: D:/BKU/newDSPFPGA/wave_filter_vers3/iir_pkg.sv Line: 1
+Info (12021): Found 7 design units, including 7 entities, in source file cascade_sos_iir_filter.sv
+    Info (12023): Found entity 1: cascade_sos_iir_filter File: D:/BKU/newDSPFPGA/wave_filter_vers3/cascade_sos_iir_filter.sv Line: 3
+    Info (12023): Found entity 2: direct_ii_sos_iir_stage File: D:/BKU/newDSPFPGA/wave_filter_vers3/cascade_sos_iir_filter.sv Line: 47
+    Info (12023): Found entity 3: sos_coeff_gen_from_files File: D:/BKU/newDSPFPGA/wave_filter_vers3/cascade_sos_iir_filter.sv Line: 109
+    Info (12023): Found entity 4: filter_delay File: D:/BKU/newDSPFPGA/wave_filter_vers3/cascade_sos_iir_filter.sv Line: 157
+    Info (12023): Found entity 5: filter_mul_n_shift File: D:/BKU/newDSPFPGA/wave_filter_vers3/cascade_sos_iir_filter.sv Line: 181
+    Info (12023): Found entity 6: filter_add File: D:/BKU/newDSPFPGA/wave_filter_vers3/cascade_sos_iir_filter.sv Line: 200
+    Info (12023): Found entity 7: signed_sample_extend File: D:/BKU/newDSPFPGA/wave_filter_vers3/cascade_sos_iir_filter.sv Line: 216
+Info (12021): Found 1 design units, including 1 entities, in source file biquad_cof_regs_vers2.sv
+    Info (12023): Found entity 1: biquad_cof_regs_vers2 File: D:/BKU/newDSPFPGA/wave_filter_vers3/biquad_cof_regs_vers2.sv Line: 1
+Warning (10236): Verilog HDL Implicit Net warning at wrapper_wave_filter.v(80): created implicit net for "en_i" File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 80
+Info (12127): Elaborating entity "wrapper_wave_filter" for the top level hierarchy
+Warning (10034): Output port "LEDR" at wrapper_wave_filter.v(21) has no driver File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 21
+Warning (10034): Output port "HEX0" at wrapper_wave_filter.v(24) has no driver File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 24
+Warning (10034): Output port "HEX1" at wrapper_wave_filter.v(25) has no driver File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 25
+Warning (10034): Output port "HEX2" at wrapper_wave_filter.v(26) has no driver File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 26
+Warning (10034): Output port "HEX3" at wrapper_wave_filter.v(27) has no driver File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 27
+Warning (10034): Output port "HEX4" at wrapper_wave_filter.v(28) has no driver File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 28
+Warning (10034): Output port "HEX5" at wrapper_wave_filter.v(29) has no driver File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 29
+Warning (10034): Output port "DRAM_ADDR" at wrapper_wave_filter.v(32) has no driver File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 32
+Warning (10034): Output port "DRAM_BA" at wrapper_wave_filter.v(33) has no driver File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 33
+Warning (10034): Output port "VGA_B" at wrapper_wave_filter.v(46) has no driver File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 46
+Warning (10034): Output port "VGA_G" at wrapper_wave_filter.v(48) has no driver File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 48
+Warning (10034): Output port "VGA_R" at wrapper_wave_filter.v(50) has no driver File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 50
+Warning (10034): Output port "DRAM_CAS_N" at wrapper_wave_filter.v(34) has no driver File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 34
+Warning (10034): Output port "DRAM_CKE" at wrapper_wave_filter.v(35) has no driver File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 35
+Warning (10034): Output port "DRAM_CLK" at wrapper_wave_filter.v(36) has no driver File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 36
+Warning (10034): Output port "DRAM_CS_N" at wrapper_wave_filter.v(37) has no driver File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 37
+Warning (10034): Output port "DRAM_LDQM" at wrapper_wave_filter.v(39) has no driver File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 39
+Warning (10034): Output port "DRAM_RAS_N" at wrapper_wave_filter.v(40) has no driver File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 40
+Warning (10034): Output port "DRAM_UDQM" at wrapper_wave_filter.v(41) has no driver File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 41
+Warning (10034): Output port "DRAM_WE_N" at wrapper_wave_filter.v(42) has no driver File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 42
+Warning (10034): Output port "VGA_BLANK_N" at wrapper_wave_filter.v(45) has no driver File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 45
+Warning (10034): Output port "VGA_CLK" at wrapper_wave_filter.v(47) has no driver File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 47
+Warning (10034): Output port "VGA_HS" at wrapper_wave_filter.v(49) has no driver File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 49
+Warning (10034): Output port "VGA_SYNC_N" at wrapper_wave_filter.v(51) has no driver File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 51
+Warning (10034): Output port "VGA_VS" at wrapper_wave_filter.v(52) has no driver File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 52
+Warning (10034): Output port "AUD_DACDAT" at wrapper_wave_filter.v(58) has no driver File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 58
+Warning (10034): Output port "AUD_XCK" at wrapper_wave_filter.v(60) has no driver File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 60
+Warning (10034): Output port "FPGA_I2C_SCLK" at wrapper_wave_filter.v(63) has no driver File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 63
+Info (12128): Elaborating entity "cascade_sos_iir_filter" for hierarchy "cascade_sos_iir_filter:dut" File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 83
+Info (10008): Verilog HDL or VHDL information: EDA Netlist Writer cannot regroup multidimensional array "COEFF_SOS_DATA" into its bus
+Info (12128): Elaborating entity "sos_coeff_gen_from_files" for hierarchy "cascade_sos_iir_filter:dut|sos_coeff_gen_from_files:COFF" File: D:/BKU/newDSPFPGA/wave_filter_vers3/cascade_sos_iir_filter.sv Line: 19
+Info (10008): Verilog HDL or VHDL information: EDA Netlist Writer cannot regroup multidimensional array "sos_o" into its bus
+Info (10008): Verilog HDL or VHDL information: EDA Netlist Writer cannot regroup multidimensional array "HEX_ROM_DATA" into its bus
+Info (12128): Elaborating entity "direct_ii_sos_iir_stage" for hierarchy "cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[1].SOS" File: D:/BKU/newDSPFPGA/wave_filter_vers3/cascade_sos_iir_filter.sv Line: 30
+Info (12128): Elaborating entity "filter_mul_n_shift" for hierarchy "cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[1].SOS|filter_mul_n_shift:MUL_W0" File: D:/BKU/newDSPFPGA/wave_filter_vers3/cascade_sos_iir_filter.sv Line: 86
+Info (12128): Elaborating entity "filter_add" for hierarchy "cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[1].SOS|filter_add:ADD_W0" File: D:/BKU/newDSPFPGA/wave_filter_vers3/cascade_sos_iir_filter.sv Line: 92
+Info (12128): Elaborating entity "filter_delay" for hierarchy "cascade_sos_iir_filter:dut|direct_ii_sos_iir_stage:DIRECT_2_TRANS[1].SOS|filter_delay:DELAY_01" File: D:/BKU/newDSPFPGA/wave_filter_vers3/cascade_sos_iir_filter.sv Line: 97
+Info (12128): Elaborating entity "signed_sample_extend" for hierarchy "cascade_sos_iir_filter:dut|signed_sample_extend:IN_EXTEND" File: D:/BKU/newDSPFPGA/wave_filter_vers3/cascade_sos_iir_filter.sv Line: 37
+Warning (13039): The following bidirectional pins have no drivers
+    Warning (13040): bidirectional pin "DRAM_DQ[0]" has no driver File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 38
+    Warning (13040): bidirectional pin "DRAM_DQ[1]" has no driver File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 38
+    Warning (13040): bidirectional pin "DRAM_DQ[2]" has no driver File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 38
+    Warning (13040): bidirectional pin "DRAM_DQ[3]" has no driver File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 38
+    Warning (13040): bidirectional pin "DRAM_DQ[4]" has no driver File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 38
+    Warning (13040): bidirectional pin "DRAM_DQ[5]" has no driver File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 38
+    Warning (13040): bidirectional pin "DRAM_DQ[6]" has no driver File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 38
+    Warning (13040): bidirectional pin "DRAM_DQ[7]" has no driver File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 38
+    Warning (13040): bidirectional pin "DRAM_DQ[8]" has no driver File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 38
+    Warning (13040): bidirectional pin "DRAM_DQ[9]" has no driver File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 38
+    Warning (13040): bidirectional pin "DRAM_DQ[10]" has no driver File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 38
+    Warning (13040): bidirectional pin "DRAM_DQ[11]" has no driver File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 38
+    Warning (13040): bidirectional pin "DRAM_DQ[12]" has no driver File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 38
+    Warning (13040): bidirectional pin "DRAM_DQ[13]" has no driver File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 38
+    Warning (13040): bidirectional pin "DRAM_DQ[14]" has no driver File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 38
+    Warning (13040): bidirectional pin "DRAM_DQ[15]" has no driver File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 38
+    Warning (13040): bidirectional pin "AUD_ADCLRCK" has no driver File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 56
+    Warning (13040): bidirectional pin "AUD_BCLK" has no driver File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 57
+    Warning (13040): bidirectional pin "AUD_DACLRCK" has no driver File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 59
+    Warning (13040): bidirectional pin "FPGA_I2C_SDAT" has no driver File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 65
+Warning (13024): Output pins are stuck at VCC or GND
+    Warning (13410): Pin "LEDR[0]" is stuck at GND File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 21
+    Warning (13410): Pin "LEDR[1]" is stuck at GND File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 21
+    Warning (13410): Pin "LEDR[2]" is stuck at GND File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 21
+    Warning (13410): Pin "LEDR[3]" is stuck at GND File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 21
+    Warning (13410): Pin "LEDR[4]" is stuck at GND File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 21
+    Warning (13410): Pin "LEDR[5]" is stuck at GND File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 21
+    Warning (13410): Pin "LEDR[6]" is stuck at GND File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 21
+    Warning (13410): Pin "LEDR[7]" is stuck at GND File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 21
+    Warning (13410): Pin "LEDR[8]" is stuck at GND File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 21
+    Warning (13410): Pin "LEDR[9]" is stuck at GND File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 21
+    Warning (13410): Pin "HEX0[0]" is stuck at GND File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 24
+    Warning (13410): Pin "HEX0[1]" is stuck at GND File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 24
+    Warning (13410): Pin "HEX0[2]" is stuck at GND File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 24
+    Warning (13410): Pin "HEX0[3]" is stuck at GND File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 24
+    Warning (13410): Pin "HEX0[4]" is stuck at GND File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 24
+    Warning (13410): Pin "HEX0[5]" is stuck at GND File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 24
+    Warning (13410): Pin "HEX0[6]" is stuck at GND File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 24
+    Warning (13410): Pin "HEX1[0]" is stuck at GND File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 25
+    Warning (13410): Pin "HEX1[1]" is stuck at GND File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 25
+    Warning (13410): Pin "HEX1[2]" is stuck at GND File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 25
+    Warning (13410): Pin "HEX1[3]" is stuck at GND File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 25
+    Warning (13410): Pin "HEX1[4]" is stuck at GND File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 25
+    Warning (13410): Pin "HEX1[5]" is stuck at GND File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 25
+    Warning (13410): Pin "HEX1[6]" is stuck at GND File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 25
+    Warning (13410): Pin "HEX2[0]" is stuck at GND File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 26
+    Warning (13410): Pin "HEX2[1]" is stuck at GND File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 26
+    Warning (13410): Pin "HEX2[2]" is stuck at GND File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 26
+    Warning (13410): Pin "HEX2[3]" is stuck at GND File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 26
+    Warning (13410): Pin "HEX2[4]" is stuck at GND File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 26
+    Warning (13410): Pin "HEX2[5]" is stuck at GND File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 26
+    Warning (13410): Pin "HEX2[6]" is stuck at GND File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 26
+    Warning (13410): Pin "HEX3[0]" is stuck at GND File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 27
+    Warning (13410): Pin "HEX3[1]" is stuck at GND File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 27
+    Warning (13410): Pin "HEX3[2]" is stuck at GND File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 27
+    Warning (13410): Pin "HEX3[3]" is stuck at GND File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 27
+    Warning (13410): Pin "HEX3[4]" is stuck at GND File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 27
+    Warning (13410): Pin "HEX3[5]" is stuck at GND File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 27
+    Warning (13410): Pin "HEX3[6]" is stuck at GND File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 27
+    Warning (13410): Pin "HEX4[0]" is stuck at GND File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 28
+    Warning (13410): Pin "HEX4[1]" is stuck at GND File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 28
+    Warning (13410): Pin "HEX4[2]" is stuck at GND File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 28
+    Warning (13410): Pin "HEX4[3]" is stuck at GND File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 28
+    Warning (13410): Pin "HEX4[4]" is stuck at GND File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 28
+    Warning (13410): Pin "HEX4[5]" is stuck at GND File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 28
+    Warning (13410): Pin "HEX4[6]" is stuck at GND File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 28
+    Warning (13410): Pin "HEX5[0]" is stuck at GND File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 29
+    Warning (13410): Pin "HEX5[1]" is stuck at GND File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 29
+    Warning (13410): Pin "HEX5[2]" is stuck at GND File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 29
+    Warning (13410): Pin "HEX5[3]" is stuck at GND File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 29
+    Warning (13410): Pin "HEX5[4]" is stuck at GND File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 29
+    Warning (13410): Pin "HEX5[5]" is stuck at GND File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 29
+    Warning (13410): Pin "HEX5[6]" is stuck at GND File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 29
+    Warning (13410): Pin "DRAM_ADDR[0]" is stuck at GND File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 32
+    Warning (13410): Pin "DRAM_ADDR[1]" is stuck at GND File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 32
+    Warning (13410): Pin "DRAM_ADDR[2]" is stuck at GND File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 32
+    Warning (13410): Pin "DRAM_ADDR[3]" is stuck at GND File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 32
+    Warning (13410): Pin "DRAM_ADDR[4]" is stuck at GND File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 32
+    Warning (13410): Pin "DRAM_ADDR[5]" is stuck at GND File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 32
+    Warning (13410): Pin "DRAM_ADDR[6]" is stuck at GND File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 32
+    Warning (13410): Pin "DRAM_ADDR[7]" is stuck at GND File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 32
+    Warning (13410): Pin "DRAM_ADDR[8]" is stuck at GND File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 32
+    Warning (13410): Pin "DRAM_ADDR[9]" is stuck at GND File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 32
+    Warning (13410): Pin "DRAM_ADDR[10]" is stuck at GND File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 32
+    Warning (13410): Pin "DRAM_ADDR[11]" is stuck at GND File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 32
+    Warning (13410): Pin "DRAM_ADDR[12]" is stuck at GND File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 32
+    Warning (13410): Pin "DRAM_BA[0]" is stuck at GND File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 33
+    Warning (13410): Pin "DRAM_BA[1]" is stuck at GND File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 33
+    Warning (13410): Pin "DRAM_CAS_N" is stuck at GND File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 34
+    Warning (13410): Pin "DRAM_CKE" is stuck at GND File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 35
+    Warning (13410): Pin "DRAM_CLK" is stuck at GND File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 36
+    Warning (13410): Pin "DRAM_CS_N" is stuck at GND File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 37
+    Warning (13410): Pin "DRAM_LDQM" is stuck at GND File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 39
+    Warning (13410): Pin "DRAM_RAS_N" is stuck at GND File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 40
+    Warning (13410): Pin "DRAM_UDQM" is stuck at GND File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 41
+    Warning (13410): Pin "DRAM_WE_N" is stuck at GND File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 42
+    Warning (13410): Pin "VGA_BLANK_N" is stuck at GND File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 45
+    Warning (13410): Pin "VGA_B[0]" is stuck at GND File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 46
+    Warning (13410): Pin "VGA_B[1]" is stuck at GND File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 46
+    Warning (13410): Pin "VGA_B[2]" is stuck at GND File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 46
+    Warning (13410): Pin "VGA_B[3]" is stuck at GND File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 46
+    Warning (13410): Pin "VGA_B[4]" is stuck at GND File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 46
+    Warning (13410): Pin "VGA_B[5]" is stuck at GND File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 46
+    Warning (13410): Pin "VGA_B[6]" is stuck at GND File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 46
+    Warning (13410): Pin "VGA_B[7]" is stuck at GND File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 46
+    Warning (13410): Pin "VGA_CLK" is stuck at GND File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 47
+    Warning (13410): Pin "VGA_G[0]" is stuck at GND File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 48
+    Warning (13410): Pin "VGA_G[1]" is stuck at GND File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 48
+    Warning (13410): Pin "VGA_G[2]" is stuck at GND File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 48
+    Warning (13410): Pin "VGA_G[3]" is stuck at GND File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 48
+    Warning (13410): Pin "VGA_G[4]" is stuck at GND File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 48
+    Warning (13410): Pin "VGA_G[5]" is stuck at GND File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 48
+    Warning (13410): Pin "VGA_G[6]" is stuck at GND File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 48
+    Warning (13410): Pin "VGA_G[7]" is stuck at GND File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 48
+    Warning (13410): Pin "VGA_HS" is stuck at GND File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 49
+    Warning (13410): Pin "VGA_R[0]" is stuck at GND File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 50
+    Warning (13410): Pin "VGA_R[1]" is stuck at GND File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 50
+    Warning (13410): Pin "VGA_R[2]" is stuck at GND File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 50
+    Warning (13410): Pin "VGA_R[3]" is stuck at GND File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 50
+    Warning (13410): Pin "VGA_R[4]" is stuck at GND File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 50
+    Warning (13410): Pin "VGA_R[5]" is stuck at GND File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 50
+    Warning (13410): Pin "VGA_R[6]" is stuck at GND File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 50
+    Warning (13410): Pin "VGA_R[7]" is stuck at GND File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 50
+    Warning (13410): Pin "VGA_SYNC_N" is stuck at GND File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 51
+    Warning (13410): Pin "VGA_VS" is stuck at GND File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 52
+    Warning (13410): Pin "AUD_DACDAT" is stuck at GND File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 58
+    Warning (13410): Pin "AUD_XCK" is stuck at GND File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 60
+    Warning (13410): Pin "FPGA_I2C_SCLK" is stuck at GND File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 63
+Info (16010): Generating hard_block partition "hard_block:auto_generated_inst"
+    Info (16011): Adding 0 node(s), including 0 DDIO, 0 PLL, 0 transceiver and 0 LCELL
+Warning (21074): Design contains 19 input pin(s) that do not drive logic
+    Warning (15610): No output dependent on input pin "CLOCK2_50" File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 9
+    Warning (15610): No output dependent on input pin "CLOCK3_50" File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 10
+    Warning (15610): No output dependent on input pin "CLOCK4_50" File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 11
+    Warning (15610): No output dependent on input pin "CLOCK_50" File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 12
+    Warning (15610): No output dependent on input pin "KEY[0]" File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 15
+    Warning (15610): No output dependent on input pin "KEY[1]" File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 15
+    Warning (15610): No output dependent on input pin "KEY[2]" File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 15
+    Warning (15610): No output dependent on input pin "KEY[3]" File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 15
+    Warning (15610): No output dependent on input pin "SW[0]" File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 18
+    Warning (15610): No output dependent on input pin "SW[1]" File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 18
+    Warning (15610): No output dependent on input pin "SW[2]" File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 18
+    Warning (15610): No output dependent on input pin "SW[3]" File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 18
+    Warning (15610): No output dependent on input pin "SW[4]" File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 18
+    Warning (15610): No output dependent on input pin "SW[5]" File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 18
+    Warning (15610): No output dependent on input pin "SW[6]" File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 18
+    Warning (15610): No output dependent on input pin "SW[7]" File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 18
+    Warning (15610): No output dependent on input pin "SW[8]" File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 18
+    Warning (15610): No output dependent on input pin "SW[9]" File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 18
+    Warning (15610): No output dependent on input pin "AUD_ADCDAT" File: D:/BKU/newDSPFPGA/wave_filter_vers3/wrapper_wave_filter.v Line: 55
+Info (21057): Implemented 146 device resources after synthesis - the final resource count might be different
+    Info (21058): Implemented 19 input pins
+    Info (21059): Implemented 107 output pins
+    Info (21060): Implemented 20 bidirectional pins
+Info: Quartus Prime Analysis & Synthesis was successful. 0 errors, 179 warnings
+    Info: Peak virtual memory: 4817 megabytes
+    Info: Processing ended: Fri Apr 11 14:09:54 2025
+    Info: Elapsed time: 00:00:38
+    Info: Total CPU time (on all processors): 00:01:01
+
+

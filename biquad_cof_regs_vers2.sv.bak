@@ -1,0 +1,48 @@
+module biquad_cof_regs_vers2
+import iir_pkg::*;
+ #( parameter int WD, SOS_NUM )
+  (
+    output  TYDE_SOS_COEFF_ROM  hex_o  [SOS_NUM  :1]
+  );
+  
+/* L  : Num of sections = SOS_NUM
+   SOS:
+         |    hex_o[  1][0]    hex_o[  1][1]    hex_o[  1][2]    hex_o[  1][3]    hex_o[  1][4]    hex_o[  1][5]    |   --> hex_o[  1][1:6]  = { hex_coeff[1:6][1] }
+         |    hex_o[  2][0]    hex_o[  2][1]    hex_o[  2][2]    hex_o[  2][3]    hex_o[  2][4]    hex_o[  2][5]    |   --> hex_o[  2][1:6]  = { hex_coeff[1:6][2] }
+         |    hex_o[  3][0]    hex_o[  3][1]    hex_o[  3][2]    hex_o[  3][3]    hex_o[  3][4]    hex_o[  3][5]    |   --> hex_o[  3][1:6]  = { hex_coeff[1:6][3] }
+         |    hex_o[  4][0]    hex_o[  4][1]    hex_o[  4][2]    hex_o[  3][3]    hex_o[  4][4]    hex_o[  4][5]    |   --> hex_o[  4][1:6]  = { hex_coeff[1:6][4] }
+         |    hex_o[...][0]    hex_o[...][1]    hex_o[...][2]    hex_o[...][3]    hex_o[...][4]    hex_o[...][5]    |   --> hex_o[...][1:6]  = { hex_coeff[1:6][ ] }
+         |    hex_o[  L][0]    hex_o[  L][1]    hex_o[  L][2]    hex_o[  L][3]    hex_o[  L][4]    hex_o[  L][5]    |   --> hex_o[  L][1:6]  = { hex_coeff[1:6][L] }
+  
+              hex_coeff [1]    hex_coeff [2]    hex_coeff [3]    hex_coeff [4]    hex_coeff [5]    hex_coeff [6]
+  
+  
+  FINAL: hex_o[i][j] = hex_coeff[j][i];
+*/
+
+  logic [WD-1+8:0]  h_column_1 [SOS_NUM -1:0];
+  logic [WD-1+8:0]  h_column_2 [SOS_NUM -1:0];
+  logic [WD-1+8:0]  h_column_3 [SOS_NUM -1:0];
+  logic [WD-1+8:0]  h_column_4 [SOS_NUM -1:0];
+  logic [WD-1+8:0]  h_column_5 [SOS_NUM -1:0];
+  logic [WD-1+8:0]  h_column_6 [SOS_NUM -1:0];
+  
+  initial begin
+        $readmemh("samples/matlabs/iir_tdfii_coeff_11tap_2k_vers9/iir_sos_nxL_n_1.hex",  h_column_1);  // COLUMN 1 of SOS matrix
+        $readmemh("samples/matlabs/iir_tdfii_coeff_11tap_2k_vers9/iir_sos_nxL_n_2.hex",  h_column_2);  // COLUMN 2 of SOS matrix
+        $readmemh("samples/matlabs/iir_tdfii_coeff_11tap_2k_vers9/iir_sos_nxL_n_3.hex",  h_column_3);  // COLUMN 3 of SOS matrix
+        $readmemh("samples/matlabs/iir_tdfii_coeff_11tap_2k_vers9/iir_sos_nxL_n_4.hex",  h_column_4);  // COLUMN 4 of SOS matrix
+        $readmemh("samples/matlabs/iir_tdfii_coeff_11tap_2k_vers9/iir_sos_nxL_n_5.hex",  h_column_5);  // COLUMN 5 of SOS matrix
+        $readmemh("samples/matlabs/iir_tdfii_coeff_11tap_2k_vers9/iir_sos_nxL_n_6.hex",  h_column_6);  // COLUMN 6 of SOS matrix
+       
+        for (int i=1; i<SOS_NUM+1; i++) begin           // For each STAGE ( ROW    ) of SOS
+                hex_o[i][1] = h_column_1[i-1];    // For each COEFF ( COLUMN ) in STAGE ( ROW    )
+                hex_o[i][2] = h_column_2[i-1];
+                hex_o[i][3] = h_column_3[i-1];
+                hex_o[i][4] = h_column_4[i-1];
+                hex_o[i][5] = h_column_5[i-1];
+                hex_o[i][6] = h_column_6[i-1];
+        end
+  end
+  
+endmodule

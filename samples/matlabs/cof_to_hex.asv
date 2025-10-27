@@ -1,0 +1,15 @@
+coeff = coeff_64tap_lp_fc2k;                     % coeff exported
+
+scale_factor = 2^23;                            
+coeff_int24 = round(coeff * scale_factor);       % float --> int 24-bit
+
+coeff_int24(coeff_int24 >  2^24 - 1) = 2^24 - 1;  % MAX
+coeff_int24(coeff_int24 < -2^24    ) = -2^24;        % min
+
+hex_coeff = dec2hex(mod(coeff_int24, 2^24), 6);  % dec --> hex
+
+fileID = fopen('coeff_fir_64tap_sine.hex', 'w');   % hex file
+for i = 1:length(hex_coeff)
+    fprintf(fileID, '%s\n', hex_coeff(i, :));
+end
+fclose(fileID);

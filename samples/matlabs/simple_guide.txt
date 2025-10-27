@@ -1,0 +1,7 @@
+
+# to generate your coeff.hex files:
+ - type "filterDesigner" in cmd_window
+ - setup your filter parameters
+ - export your coeff... 
+
+           

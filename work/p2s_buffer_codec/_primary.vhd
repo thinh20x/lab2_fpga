@@ -1,0 +1,23 @@
+library verilog;
+use verilog.vl_types.all;
+entity p2s_buffer_codec is
+    generic(
+        READY           : vl_logic_vector(0 to 1) := (Hi0, Hi0);
+        SENDING         : vl_logic_vector(0 to 1) := (Hi0, Hi1);
+        WAITING         : vl_logic_vector(0 to 1) := (Hi1, Hi0)
+    );
+    port(
+        clk_i           : in     vl_logic;
+        rst_ni          : in     vl_logic;
+        en_i            : in     vl_logic;
+        load_i          : in     vl_logic;
+        paralel_data_i  : in     vl_logic_vector(23 downto 0);
+        seria_data_o    : out    vl_logic;
+        codec_bclk_o    : out    vl_logic;
+        codec_lrck_o    : out    vl_logic
+    );
+    attribute mti_svvh_generic_type : integer;
+    attribute mti_svvh_generic_type of READY : constant is 1;
+    attribute mti_svvh_generic_type of SENDING : constant is 1;
+    attribute mti_svvh_generic_type of WAITING : constant is 1;
+end p2s_buffer_codec;
